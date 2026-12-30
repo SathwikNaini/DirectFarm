@@ -1,0 +1,207 @@
+{
+  "info": {
+    "name": "DirectFarm Phase 2 API",
+    "description": "MySQL + Prisma + Express REST API collection for DirectFarm authentication, RBAC dashboards, categories, and Telangana agricultural products.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "accessToken", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register Farmer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data.accessToken) pm.collectionVariables.set('accessToken', json.data.accessToken);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Requested-With", "value": "DirectFarm" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"FARMER\",\n  \"fullName\": \"Ramesh Naik\",\n  \"email\": \"ramesh.farmer@example.com\",\n  \"mobileNumber\": \"9848111222\",\n  \"password\": \"ChangeMe123!\",\n  \"village\": \"Bodhan Mandal\",\n  \"district\": \"Nizamabad\",\n  \"farmName\": \"Naik Paddy Farms\",\n  \"farmSize\": 8.5\n}"
+            },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "Register Customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Requested-With", "value": "DirectFarm" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"CUSTOMER\",\n  \"fullName\": \"Priya Reddy\",\n  \"email\": \"priya.customer@example.com\",\n  \"mobileNumber\": \"9848222333\",\n  \"password\": \"ChangeMe123!\",\n  \"preferredLanguage\": \"en\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "Register Business Buyer",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Requested-With", "value": "DirectFarm" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"BUSINESS\",\n  \"fullName\": \"Suresh Gupta\",\n  \"email\": \"suresh.business@example.com\",\n  \"mobileNumber\": \"9848333444\",\n  \"password\": \"ChangeMe123!\",\n  \"businessName\": \"Deccan Spice Kitchens\",\n  \"businessType\": \"Restaurant / Hotel Kitchen\",\n  \"district\": \"Warangal\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data.accessToken) pm.collectionVariables.set('accessToken', json.data.accessToken);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Requested-With", "value": "DirectFarm" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"farmer.nizamabad@dev.directfarm.local\",\n  \"password\": \"<SEED_DEFAULT_PASSWORD>\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Get Current User (Me)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/auth/me"
+          }
+        },
+        {
+          "name": "Refresh Session",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "X-Requested-With", "value": "DirectFarm" }],
+            "url": "{{baseUrl}}/auth/refresh"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "X-Requested-With", "value": "DirectFarm" }],
+            "url": "{{baseUrl}}/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Categories & Products",
+      "item": [
+        {
+          "name": "List Categories",
+          "request": { "method": "GET", "url": "{{baseUrl}}/categories" }
+        },
+        {
+          "name": "List Products (Filtered & Paginated)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products?district=Nizamabad&minPrice=20&maxPrice=120&sort=price-asc&page=1&limit=12"
+          }
+        },
+        {
+          "name": "Search Products",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products/search?q=Sona"
+          }
+        },
+        {
+          "name": "Products by Category Slug",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products/category/rice?page=1&limit=12"
+          }
+        },
+        {
+          "name": "Product Details by Slug",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products/sona-masoori-rice-nizamabad"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Role-Protected Dashboards",
+      "item": [
+        {
+          "name": "Farmer Dashboard (FARMER only)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/dashboards/farmer"
+          }
+        },
+        {
+          "name": "Customer Dashboard (CUSTOMER only)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/dashboards/customer"
+          }
+        },
+        {
+          "name": "Business Dashboard (BUSINESS only)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/dashboards/business"
+          }
+        },
+        {
+          "name": "Admin Dashboard (ADMIN only)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/dashboards/admin"
+          }
+        }
+      ]
+    }
+  ]
+}

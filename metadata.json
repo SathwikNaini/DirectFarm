@@ -1,0 +1,6 @@
+{
+  "name": "DirectFarm",
+  "description": "From Farmers to Customers. Fair Prices. Direct Connections. Telangana's direct agricultural marketplace connecting verified farmers with households, retailers, restaurants, and wholesalers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

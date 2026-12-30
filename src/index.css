@@ -1,0 +1,56 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Fraunces", "Noto Sans Telugu", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Telugu", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-forest-950: #0D2219;
+  --color-forest-900: #143326;
+  --color-forest-800: #1B4332;
+  --color-forest-700: #235741;
+  --color-forest-600: #2D6A4F;
+  --color-forest-500: #40916C;
+  --color-forest-400: #52B788;
+  --color-forest-100: #E7F1EC;
+  --color-forest-50: #F3F8F5;
+
+  --color-cream-50: #FAF9F6;
+  --color-cream-100: #F2EFE9;
+  --color-cream-200: #E6E2D8;
+  --color-cream-300: #D5CFC2;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  h1, h2 {
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Optical compensation for dark mode legibility */
+  .dark body {
+    letter-spacing: 0.008em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
